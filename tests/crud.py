@@ -51,7 +51,7 @@ fake = Faker()
 #     assert response.status_code == 201
 
 
-def test_crud_full_cycle():
+def test_crud_full_cycle(): # Надо попробовать разными сделать + allure
 
     get_token = src.get_token()
     token = get_token.json()["token"]
