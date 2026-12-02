@@ -1,3 +1,5 @@
 # Allure reports
 allure-results/
 allure-report/
+
+.venv/

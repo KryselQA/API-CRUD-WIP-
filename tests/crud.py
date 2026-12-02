@@ -1,4 +1,5 @@
 import src
+import allure
 from faker import Faker
 fake = Faker()
 
@@ -50,29 +51,34 @@ fake = Faker()
 #
 #     assert response.status_code == 201
 
-
-def test_crud_full_cycle(): # Надо попробовать разными сделать + allure
-
-    get_token = src.get_token()
-    token = get_token.json()["token"]
-    assert get_token.status_code == 200
+@allure.title("Full CRUD cycle")
+@allure.description("Проверка создания, получения, обновления и удаления бронирования")
+def test_crud_full_cycle():
+    with allure.step("Получение токена"):
+        get_token = src.get_token()
+        token = get_token.json()["token"]
+        assert get_token.status_code == 200
 
     first_name = fake.first_name()
+    with allure.step("Создание бронирования"):
+        create_book = src.create_booking(first_name)
+        booking_id = create_book.json()["bookingid"]
+        assert first_name == create_book.json()["booking"]["firstname"]
+        assert create_book.status_code == 200
 
-    create_book = src.create_booking(first_name)
-    booking_id = create_book.json()["bookingid"]
-    assert first_name == create_book.json()["booking"]["firstname"]
-    assert create_book.status_code == 200
+    with allure.step(f"Получение информации о бронировании с ID: {booking_id}"):
+        get_info = src.get_info_about_booking(booking_id)
+        assert get_info.status_code == 200
 
-    get_info = src.get_info_about_booking(booking_id)
-    assert get_info.status_code == 200
+    with allure.step(f"Обновление информации о бронировании с ID: {booking_id}"):
+        update_booking = src.update_booking(booking_id, token)
+        assert update_booking.status_code == 200
 
-    update_booking = src.update_booking(booking_id, token)
-    assert update_booking.status_code == 200
+    with allure.step(f"Удаление бронирования с ID: {booking_id}"):
+        delete_booking = src.delete_booking(booking_id, token)
+        assert delete_booking.status_code == 201
+        assert delete_booking.url.endswith(f"/booking/{booking_id}")
 
-    delete_booking = src.delete_booking(booking_id, token)
-    assert delete_booking.status_code == 201
-    assert delete_booking.url.endswith(f"/booking/{booking_id}")
-
-    check_after_delete = src.get_info_about_booking(booking_id)
-    assert check_after_delete.status_code == 404
+    with allure.step(f"Проверка, что букинг с ID: {booking_id} удалён"):
+        check_after_delete = src.get_info_about_booking(booking_id)
+        assert check_after_delete.status_code == 404

@@ -5,7 +5,6 @@ from . import BOOKING_URL
 
 fake = Faker()
 
-
 def create_booking(first_name):
     booking_url = BOOKING_URL
 
