@@ -9,7 +9,7 @@
 | Pycharm 2025 Community Edition | IDE |
 | Requests | API testing |
 | GitHub | Version Control |
-
+| Allure | Report Manager |
 ## Проект состоит из 5 тестов:
 <details><summary>Авторизация</summary>
 
