@@ -43,6 +43,10 @@
 
 </details>
 
+## Allure
+<img width="1044" height="719" alt="изображение" src="https://github.com/user-attachments/assets/f93c6bb3-a37e-46df-ad34-5c3787493a31" />
+
+
 ## Автор:
 >**Ерофеев Денис**
 >
